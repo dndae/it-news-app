@@ -5,13 +5,13 @@
     #searchInput 
     placeholder="Пошук новин за назвою..." 
     [(ngModel)]="searchQuery"
-    (ngModelChange)="filterItems()"
+    (ngModelChange)="onFilterChange()"
     class="filter-input"
   >
 
   <select 
     [(ngModel)]="selectedCategory" 
-    (ngModelChange)="filterItems()"
+    (ngModelChange)="onFilterChange()"
     class="filter-select"
   >
     @for (cat of categories; track cat) {
@@ -23,15 +23,21 @@
     Очистити фільтри
   </button>
   
-</div>
-
 <div class="news-grid">
-  @for (news of filteredNews; track news.id) {
-    <news-card 
-      [item]="news" 
-      (cardAction)="handleCardAction($event)"> 
-    </news-card>
-  } @empty {
-    <p class="no-results">За вашим запитом новин не знайдено 😢</p>
+  @defer (when (news$ | async)?.length) {
+    
+    @for (news of (news$ | async); track news.id) {
+      <news-card 
+        [item]="news" 
+        (cardAction)="handleCardAction($event)"> 
+      </news-card>
+    } @empty {
+      <p class="no-results">За вашим запитом новин не знайдено 😢</p>
+    }
+
+  } @placeholder {
+    <div class="loading-spinner">
+      <p>⏳ Завантаження новин із сервера...</p>
+    </div>
   }
 </div>

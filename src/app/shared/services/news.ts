@@ -62,4 +62,11 @@ export class NewsService {
     // Проштовхуємо поточне значення фільтра ще раз, щоб список перемалювався без видаленого елемента
     this.filterSubject$.next(this.filterSubject$.getValue());
   }
+
+  getById(id: number | string): Observable<NewsItem | undefined> {
+    const numericId = Number(id); 
+    const foundItem = this._allItems.find(item => item.id === numericId);
+    
+    return of(foundItem).pipe(delay(1000)); 
+  }
 }

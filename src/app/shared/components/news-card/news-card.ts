@@ -2,11 +2,12 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NewsItem } from '../../models/news';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'news-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './news-card.html',
   styleUrl: './news-card.css'
 })

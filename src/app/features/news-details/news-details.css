@@ -1,0 +1,110 @@
+.details-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #2c3e50;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #1e90ff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.back-btn:hover {
+  transform: translateX(-5px);
+}
+
+.main-image {
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.info {
+  margin-top: 30px;
+}
+
+.category-badge {
+  background: #e1f0ff;
+  color: #1e90ff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 36px;
+  margin: 20px 0;
+  color: #1a1a1a;
+}
+
+.date {
+  color: #7f8c8d;
+  font-style: italic;
+  margin-bottom: 30px;
+}
+
+.description h3, .author-block h3, .tags-block h3 {
+  border-bottom: 2px solid #f1f2f6;
+  padding-bottom: 10px;
+  margin-top: 40px;
+  font-size: 20px;
+}
+
+.author-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.tag {
+  background: #2f3542;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.price-block {
+  margin-top: 40px;
+  padding: 20px;
+  background: #2ed573;
+  color: white;
+  border-radius: 12px;
+  display: inline-block;
+  font-size: 18px;
+}
+
+.loading {
+  text-align: center;
+  padding: 100px;
+  color: #1e90ff;
+}

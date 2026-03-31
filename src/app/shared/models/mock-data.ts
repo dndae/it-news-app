@@ -24,30 +24,32 @@ export const NEWS_DATA: NewsItem[] = [
     publishedDate: new Date('2026-03-20'),
     category: NewsCategory.Hardware,
     tags: ['Intel', 'CPU', 'Hardware'],
-    author: { name: 'Марія Залізна', avatarUrl: 'https://i.pravatar.cc/150?u=2' }
+    
   },
   {
     id: 3,
     title: 'Today we are laying off over 1000 Epic employees.',
     description: 'mass layoffs in the company',
     content: 'This note was sent to Epic employees today:',
-    imageUrl: 'https://fastly.picsum.photos/id/22/367/267.jpg?hmac=YbcBwpRX0XOz9EWoQod59ulBNUEf18kkyqFq0Mikv6c',
+    imageUrl: 'https://picsum.photos/id/22/400/250',
     price: 0,
     publishedDate: new Date('2026-03-15'),
     category: NewsCategory.Itcompanies,
+    isTrending: true,
     tags: ['EpicGames', 'Company', 'Software'],
-    author: { name: 'Islam Husseien', avatarUrl: 'https://i.pravatar.cc/400?img=59' }
+    author: { name: 'Islam Husseien', avatarUrl: 'https://i.pravatar.cc/150?img=59' }
   },
   {
     id: 4,
     title: 'Перше сюжетне доповнення гри S.T.A.L.K.E.R. 2: Heart of Chornobyl',
     description: 'GSC Game World анонсувала DLC «Ціна надії»',
     content: 'Гравці знову діятимуть за Скіфа...:',
-    imageUrl: 'https://fastly.picsum.photos/id/59/2464/1632.jpg?hmac=uTfe6jCzLvCzANvJgtpo-a0fKhO8BvjpwLNYX3lqx_Q',
+    imageUrl: 'https://picsum.photos/id/59/400/250',
     price: 2.99,
     publishedDate: new Date('2026-03-28'),
+    isTrending: true,
     category: NewsCategory.Games,
-    tags: ['Games', 'Company', 'Ukranian'],
-    author: { name: 'Леонід Родін', avatarUrl: 'https://i.pravatar.cc/400?img=68' }
+    tags: ['Games', 'Company', 'Ukrainian'],
+    author: { name: 'Леонід Родін', avatarUrl: 'https://i.pravatar.cc/150?img=68' }
   },
 ];

@@ -20,9 +20,16 @@ export interface NewsItem {
   description: string;
   content: string;
   imageUrl: string;
-  price: number; // Наприклад, вартість підписки на статтю
+  price: number; 
   publishedDate: Date;
   category: NewsCategory;
   tags: string[];
-  author: Author;
+  isTrending?: boolean;
+  author?: Author;
+}
+
+export enum NewsStatus {
+  Draft = 'Чернетка',
+  Published = 'Опубліковано',
+  Archived = 'Архівовано'
 }

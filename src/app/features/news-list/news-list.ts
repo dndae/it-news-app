@@ -12,4 +12,9 @@ import { NewsItem } from '../../shared/models/news';
 })
 export class NewsList {
   public newsItems: NewsItem[] = NEWS_DATA;
+
+  handleCardAction(id: number) {
+    console.log(`Користувач натиснув кнопку на новині з ID: ${id}`);
+    alert(`Ви обрали новину номер: ${id}. Перевірте консоль (F12)!`);
+  }
 }

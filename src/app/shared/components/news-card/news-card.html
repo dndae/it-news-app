@@ -1,24 +1,49 @@
-<div class="card">
-  <img [src]="item.imageUrl" [alt]="item.title" class="card-img">
-  <div class="card-body">
-    <span class="category-badge">{{ item.category }}</span>
-    <h3>{{ item.title | uppercase }}</h3>
-    <p class="description">{{ item.description }}</p>
+<div class="card" [class.trending-card]="item.isTrending">
+  
+  <div class="card-image-wrapper">
+    <img [src]="item.imageUrl" [alt]="item.title" class="card-img">
     
-    <div class="meta">
-      <span class="date">{{ item.publishedDate | date:'dd.MM.yyyy' }}</span>
-      <span class="price">Доступ: {{ item.price | currency:'USD' }}</span>
+    <div class="category-indicator">
+      @switch (item.category) {
+        @case ('Програмне забезпечення') { <span class="badge blue">Soft</span> }
+        @case ('Залізо') { <span class="badge orange">Hard</span> }
+        @case ('Штучний інтелект') { <span class="badge purple">AI</span> }
+        @default { <span class="badge gray">Новина</span> }
+      }
+    </div>
+  </div>
+
+  <div class="card-body">
+    <h3 class="card-title">{{ item.title | uppercase }}</h3>
+    <p class="card-desc">{{ item.description }}</p>
+    
+    <div class="card-meta">
+      <span>📅 {{ item.publishedDate | date:'dd.MM.yyyy' }}</span>
+      <span class="price-text">Доступ: {{ item.price | currency:'USD' }}</span>
     </div>
 
     <div class="tags">
-       @for (tag of item.tags; track tag) {
-         <span class="tag">#{{ tag }}</span>
-       }
-    </div>
-
-    <div class="author">
-      <img [src]="item.author.avatarUrl" class="avatar">
-      <span>{{ item.author.name }}</span>
+      @for (tag of item.tags; track tag) {
+        <span class="tag">#{{ tag }}</span>
+      }
     </div>
   </div>
+
+  <div class="card-footer">
+    <div class="author">
+      @if (item.author?.avatarUrl) {
+        <img [src]="item.author?.avatarUrl" class="avatar" alt="Avatar">
+      }
+      <span class="author-name">{{ item.author?.name || 'Редакція (Анонімно)' }}</span>
+    </div>
+
+    <div class="card-actions">
+      @if (item.price === 0) {
+        <button class="btn read-btn" (click)="onActionClick()">Читати безкоштовно</button>
+      } @else {
+        <button class="btn buy-btn" (click)="onActionClick()">Купити за {{ item.price | currency:'USD' }}</button>
+      }
+    </div>
+  </div>
+
 </div>

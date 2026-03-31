@@ -4,3 +4,61 @@
   gap: 20px;
   padding: 20px;
 }
+
+.filter-panel {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  margin: 20px;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border: 1px solid #eee;
+}
+
+.filter-input, .filter-select {
+  padding: 12px;
+  border: 1px solid #dcdde1;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.filter-input:focus, .filter-select:focus {
+  border-color: #1e90ff;
+}
+
+.filter-input {
+  flex-grow: 1; /* Змушує поле пошуку зайняти весь вільний простір */
+}
+
+.filter-select {
+  cursor: pointer;
+  background-color: white;
+}
+
+.btn-clear {
+  padding: 12px 20px;
+  background-color: #ff4757;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: opacity 0.2s;
+}
+
+.btn-clear:hover {
+  opacity: 0.9;
+}
+
+.no-results {
+  grid-column: 1 / -1; /* Розтягує текст на всі колонки сітки */
+  text-align: center;
+  font-size: 20px;
+  color: #747d8c;
+  padding: 50px;
+  font-weight: bold;
+}

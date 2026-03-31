@@ -1,12 +1,37 @@
+<div class="filter-panel">
+  
+  <input 
+    type="text" 
+    #searchInput 
+    placeholder="Пошук новин за назвою..." 
+    [(ngModel)]="searchQuery"
+    (ngModelChange)="filterItems()"
+    class="filter-input"
+  >
+
+  <select 
+    [(ngModel)]="selectedCategory" 
+    (ngModelChange)="filterItems()"
+    class="filter-select"
+  >
+    @for (cat of categories; track cat) {
+      <option [value]="cat">{{ cat }}</option>
+    }
+  </select>
+
+  <button class="btn-clear" (click)="resetFilters(searchInput)">
+    Очистити фільтри
+  </button>
+  
+</div>
+
 <div class="news-grid">
-  @for (news of newsItems; track news.id) {
-    
+  @for (news of filteredNews; track news.id) {
     <news-card 
       [item]="news" 
-      (cardAction)="handleCardAction($event)">
+      (cardAction)="handleCardAction($event)"> 
     </news-card>
-
   } @empty {
-    <p>Новин поки немає...</p>
+    <p class="no-results">За вашим запитом новин не знайдено 😢</p>
   }
 </div>

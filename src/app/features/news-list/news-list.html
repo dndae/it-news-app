@@ -1,0 +1,7 @@
+<div class="news-grid">
+  @for (news of newsItems; track news.id) {
+    <news-card [item]="news"></news-card>
+  } @empty {
+    <p>Новин поки немає...</p>
+  }
+</div>

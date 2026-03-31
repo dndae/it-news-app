@@ -2,18 +2,16 @@
   <div class="card-image-wrapper">
     <img [src]="item.imageUrl" [alt]="item.title" class="card-img">
     <div class="category-indicator">
-      @switch (item.category) {
-        @case ('Програмне забезпечення') { <span class="badge blue">Soft</span> }
-        @case ('Залізо') { <span class="badge orange">Hard</span> }
-        @case ('Штучний інтелект') { <span class="badge purple">AI</span> }
-        @default { <span class="badge gray">Новина</span> }
-      }
+        <div class="card" [appHighlight]="'#eef2f7'"></div>
+      <span class="badge" [style.backgroundColor]="item.category | categoryColor">
+  {{ item.category }}
+</span>
     </div>
   </div>
 
   <div class="card-body">
     <h3 class="card-title">{{ item.title | uppercase }}</h3>
-    <p class="card-desc">{{ item.description }}</p>
+    <p class="card-desc">{{ item.description | truncate:60 }}</p>
     <div class="card-meta">
       <span>📅 {{ item.publishedDate | date:'dd.MM.yyyy' }}</span>
       <span class="price-text">Доступ: {{ item.price | currency:'USD' }}</span>
@@ -24,7 +22,8 @@
       }
     </div>
   </div>
-
+<div class="card" [appHighlight]="'#eef2f7'">
+  </div>
   <div class="card-footer">
     <div class="author">
       @if (item.author?.avatarUrl) {
